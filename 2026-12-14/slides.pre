@@ -1,0 +1,94 @@
+$OPPE 1 Revision Session
+
+#What this session is
+- OPPE Prep: What kind of questions to expect, what to study
+- Tips and Tricks for OPPE
+- Previous OPPE (NPPE) cursory discussion
+
+#What this session is NOT
+- How to login to VM
+- How to create files or folders
+- How to use synchro
+- Details about other components of the course
+
+#OPPE Format
+- 5 Questions
+- 2 hours
+- Run the evaluation script often
+- Read the "Instructions" and "Constraints" parts first
+
+#How Your Script Is Run
+- Check the run command:
+- `bash script.sh`
+- `sed -Ef script.sed`
+- `gawk -f script.awk`
+- A sed file must hold only sed commands, not bash
+- An awk file must hold only awk code, not bash
+- Read input from stdin, write output to stdout
+- `chmod u+x script.sh` to make it executable
+
+#Files and Directories
+- `mkdir -p a/b/c` makes parents, no error if they exist
+- `touch file` makes an empty file
+- Brace expansion: `touch {a,b,c}.txt`, `mkdir -p dir/{x,y}`
+- `tree` or `find . | sort` to check the result
+
+#Symbolic Links
+- `ln -s TARGET LINK_NAME`
+- TARGET is stored as text, exactly as you type it
+- A relative TARGET starts from the LINK directory
+- It does NOT start from your current directory
+- `readlink LINK` shows the stored target
+- `ls -l` shows `link -> target`
+- `ln -sf` replaces an existing link
+
+#Command Line Arguments
+- `$1`, `$2` ... positional arguments
+- `$#` count of arguments, `$@` all arguments
+- Always quote: `"$1"`
+- Use them inside paths: `"${1}.conf"`
+
+#Number Bases in Bash
+- `$(( 2#1011 ))` binary to decimal
+- `$(( 8#17 ))`, `$(( 16#ff ))` other bases
+- Arithmetic works on the decimal value
+- Decimal back to base N: loop with `% N` and `/ N`
+
+#bc
+- `echo "2^10" | bc`
+- `obase=2` sets the output base
+- `ibase=2` sets the input base
+- Set `obase` before `ibase`
+- `bc` handles big numbers, bash is 64 bit only
+
+#Working on Digits
+- Split to one char per line: `fold -w1`, `grep -o .`
+- Remove chars: `tr -d '0'`
+- Join lines: `paste -s -d'+'`
+- Evaluate: pipe into `bc`
+- Bash: `${#n}` length, `${n:i:1}` char at index i
+
+#sed Filtering
+- `sed -E` extended regex: `+`, `{n}`, `()` with no backslash
+- `/regex/d` delete matching lines
+- `/regex/!d` delete lines that do NOT match
+- `sed -n '/regex/p'` print only matching lines
+- Anchor with `$` to match the last field
+
+#sed Substitution with Groups
+- `s/(group1) (group2)/\2 \1/`
+- `[^ ]+` one field (no spaces)
+- `^` start of line, `$` end of line
+- `-f script.sed` runs commands from a file, one per line
+
+#awk Basics
+- `BEGIN { FS = "," }` set field separator
+- `$1`, `$2` ... fields, `NF` field count, `NR` line number
+- `condition { action }` runs action only on matching lines
+- `END { }` print the final result
+
+#awk Max and Min
+- Keep a running best value and its name
+- Use the first matching line to set the start value
+- Do not start min at 0
+- Fields are compared as numbers when they look like numbers
